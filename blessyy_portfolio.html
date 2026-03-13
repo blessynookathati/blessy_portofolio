@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blessy Nookathati — Portfolio</title>
+  <style>
+    /* === Reset & Base === */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html,body { height: 100%; }
+    body {
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #243240;
+      background: #ffffff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    /* === Header / Nav === */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1200;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 24px rgba(10,20,40,0.06);
+    }
+    nav.container { display:flex; align-items:center; justify-content:space-between; height:72px; }
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg,#667eea,#764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display:flex; gap:22px; list-style:none; align-items:center; }
+    .nav-links a {
+      text-decoration:none; color:#243240; font-weight:600; position:relative; padding:6px;
+    }
+    .nav-links a::after { content:""; position:absolute; left:0; bottom:-6px; height:2px; width:0; background:linear-gradient(90deg,#667eea,#764ba2); transition:width .25s ease; }
+    .nav-links a:hover::after { width:100%; }
+
+    /* Mobile nav hide */
+    @media (max-width:880px) {
+      .nav-links { display:none; }
+    }
+
+    /* === Hero === */
+    .hero {
+      height: 100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      position:relative;
+      overflow:hidden;
+      padding-top:72px; /* header space */
+      background: linear-gradient(135deg,#667eea 0%, #764ba2 100%);
+    }
+    .hero::after {
+      content:"";
+      position:absolute; inset:0;
+      background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size:80px 80px;
+      opacity:0.2;
+      pointer-events:none;
+    }
+    .hero-content { position:relative; z-index:2; max-width:980px; padding:60px 20px; }
+    .hero h1 { font-size:3.2rem; font-weight:900; letter-spacing:-0.02em; margin-bottom:.6rem; }
+    .hero .subtitle { font-size:1.15rem; opacity:0.95; margin-bottom:1rem; font-weight:600; }
+    .hero p.lead { max-width:700px; margin:0 auto 24px; opacity:.95; }
+
+    .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    .btn {
+      display:inline-block; padding:12px 28px; border-radius:999px; font-weight:700; text-decoration:none;
+    }
+    .btn-primary { background:white; color:#4d66e0; box-shadow:0 12px 30px rgba(0,0,0,0.12); }
+    .btn-ghost { background:transparent; color:white; border:2px solid rgba(255,255,255,0.25); }
+
+    /* === Sections === */
+    section { padding:100px 0; position:relative; }
+    .section-title { text-align:center; font-size:2.6rem; font-weight:800; color:#243240; margin-bottom:8px; }
+    .section-sub { text-align:center; color:#6b7280; max-width:760px; margin:0 auto 36px; }
+
+    /* === About === */
+    .about { background:#f7f9fc; }
+    .about-grid { display:grid; grid-template-columns: 360px 1fr; gap:32px; align-items:start; max-width:1100px; margin:0 auto; }
+    .profile-card {
+      background:white; border-radius:16px; padding:26px; text-align:center; box-shadow:0 20px 60px rgba(20,30,60,0.06);
+    }
+    .profile-image {
+      width:200px; height:200px; object-fit:cover; border-radius:50%; border:6px solid #667eea; display:block; margin:0 auto 16px;
+    }
+    .profile-card h3 { font-size:1.25rem; font-weight:800; margin-bottom:6px; }
+    .profile-card .role { color:#667eea; font-weight:700; margin-bottom:8px; }
+    .about-text { background:transparent; padding:6px 2px; color:#374151; font-size:1rem; line-height:1.7; }
+
+    /* stat grid */
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:18px; margin-top:28px; }
+    .stat { background:white; padding:18px; border-radius:12px; text-align:center; box-shadow:0 14px 40px rgba(20,30,60,0.05); }
+    .stat .num { font-size:1.6rem; font-weight:900; color:#667eea; }
+    .stat .lbl { color:#6b7280; font-weight:600; margin-top:6px; }
+
+    /* === Skills & Projects === */
+    .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); }
+    .card {
+      background:white; padding:22px; border-radius:14px; box-shadow:0 18px 50px rgba(20,30,60,0.06); transition:all .25s ease;
+    }
+    .card:hover { transform:translateY(-8px); box-shadow:0 30px 70px rgba(20,30,60,0.08); }
+    .chip { display:inline-block; padding:8px 12px; border-radius:999px; margin:6px 6px 0 0; background:linear-gradient(90deg,#667eea,#764ba2); color:white; font-weight:600; font-size:.9rem; }
+
+    /* Project cards */
+    .project-title { font-size:1.15rem; font-weight:800; margin-bottom:6px; }
+    .project-desc { color:#475569; margin-bottom:10px; }
+    .project-tech { display:flex; flex-wrap:wrap; gap:8px; }
+
+    /* Education & Certs */
+    .timeline { display:grid; gap:16px; }
+    .timeline-item { display:flex; gap:16px; align-items:flex-start; }
+    .timeline-dot { width:12px; height:12px; background:#667eea; border-radius:50%; margin-top:6px; box-shadow:0 0 0 4px rgba(102,126,234,0.12); }
+    .timeline-content { background:white; padding:14px; border-radius:10px; box-shadow:0 12px 36px rgba(20,30,60,0.05); }
+
+    /* Certifications grid */
+    .cert-grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+
+    /* Achievements */
+    .ach-grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); }
+    .ach-card { padding:26px; border-radius:14px; color:white; background:linear-gradient(90deg,#667eea,#764ba2); text-align:center; box-shadow:0 10px 30px rgba(0,0,0,0.08); }
+
+    /* Contact */
+    .contact-grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); }
+
+    /* Footer */
+    footer { padding:36px 0; text-align:center; color:#6b7280; font-size:0.95rem; }
+
+    /* Animations */
+    .fade-in { opacity:0; transform:translateY(24px); transition:all .7s cubic-bezier(.2,.9,.3,1); }
+    .fade-in.visible { opacity:1; transform:translateY(0); }
+
+    /* responsive tweaks */
+    @media (max-width:880px) {
+      .about-grid { grid-template-columns:1fr; text-align:center; }
+      .profile-card { margin:0 auto; max-width:380px; }
+      .hero h1 { font-size:2.2rem; }
+      .hero p.lead { font-size:0.98rem; }
+      .container { padding:0 16px; }
+      section { padding:72px 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <nav class="container">
+      <div class="logo">Blessy Nookathati</div>
+      <ul class="nav-links" aria-label="Main navigation">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-content fade-in" data-delay="0">
+      <h1>Blessy Nookathati</h1>
+      <div class="subtitle">Computer Science Student & Intern</div>
+      <p class="lead">Seeking internships and practical experience to grow as a developer — passionate about programming, problem-solving, and building helpful applications.</p>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="#projects">View Projects</a>
+        <a class="btn btn-ghost" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2 class="section-title fade-in">About Me</h2>
+      <p class="section-sub fade-in">A motivated Computer Science student with a keen interest in learning new technologies and solving real-world problems.</p>
+
+      <div class="about-grid">
+        <div class="profile-card fade-in">
+          <!-- Replace the src with your local path or hosted image -->
+          <img src="your-photo.jpg" alt="Blessy" class="profile-image" />
+          <h3>Blessy Nookathati</h3>
+          <div class="role">B.Tech — Computer Science & Engineering</div>
+          <p style="color:#475569; font-weight:600;">Aditya Engineering College, Surampalem (2023 – Present)</p>
+
+          <div style="margin-top:14px; display:flex; justify-content:center; gap:12px;">
+            <a href="mailto:nookathatiblessy@gmail.com" style="text-decoration:none; color:#667eea; font-weight:700;">Email</a>
+            <span style="color:#9ca3af;">•</span>
+            <a href="tel:+918500649864" style="text-decoration:none; color:#667eea; font-weight:700;">Call</a>
+          </div>
+        </div>
+
+        <div class="about-text fade-in">
+          <h3 style="margin-bottom:10px; color:#243240;">Career Objective</h3>
+          <p style="margin-bottom:12px;">Seeking a challenging position in a reputed organization where I can learn new skills, expand my knowledge, and leverage my learnings. Looking for internship programs to improve my experience and practical knowledge.</p>
+
+          <h4 style="margin-bottom:8px; color:#243240;">Strengths</h4>
+          <ul style="list-style:disc; margin-left:18px; color:#475569;">
+            <li>Problem solving</li>
+            <li>Good communication skills (English & Telugu)</li>
+            <li>Active listener, team player</li>
+            <li>Time management & eager to learn</li>
+          </ul>
+
+          <div class="stats" style="margin-top:18px;">
+            <div class="stat">
+              <div class="num">94.5%</div>
+              <div class="lbl">Intermediate (MPC)</div>
+            </div>
+            <div class="stat">
+              <div class="num">93.1%</div>
+              <div class="lbl">SSC</div>
+            </div>
+            <div class="stat">
+              <div class="num">B.Tech</div>
+              <div class="lbl">Aditya Engineering College</div>
+            </div>
+            <div class="stat">
+              <div class="num">Enthusiast</div>
+              <div class="lbl">AI / Web / Programming</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title fade-in">Technical Skills</h2>
+      <p class="section-sub fade-in">Technologies and tools I work with</p>
+
+      <div class="grid fade-in" style="margin-top:18px;">
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Programming Languages</h3>
+          <div>
+            <span class="chip">C</span>
+            <span class="chip">Java</span>
+            <span class="chip">Python</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Web & Frontend</h3>
+          <div>
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript (basic)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Tools & Others</h3>
+          <div>
+            <span class="chip">AutoCAD</span>
+            <span class="chip">MS Office</span>
+            <span class="chip">MS Excel</span>
+            <span class="chip">PowerPoint</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Core Concepts</h3>
+          <div>
+            <span class="chip">Data Structures</span>
+            <span class="chip">Problem Solving</span>
+            <span class="chip">Version Control (Git)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" style="background:#f7f9fc;">
+    <div class="container">
+      <h2 class="section-title fade-in">Projects</h2>
+      <p class="section-sub fade-in">Selected projects — small apps and web work that I built while learning and practicing.</p>
+
+      <div class="grid fade-in" style="margin-top:18px;">
+        <!-- Portfolio Website (this site) -->
+        <div class="card">
+          <div class="project-title">Portfolio Website</div>
+          <div class="project-desc">Designed and developed a personal portfolio website using semantic HTML, responsive CSS, and lightweight JS to showcase skills, education, and projects.</div>
+          <div class="project-tech">
+            <span class="chip">HTML</span><span class="chip">CSS</span>
+          </div>
+        </div>
+
+        <!-- HTML To-Do List -->
+        <div class="card">
+          <div class="project-title">HTML To-Do List</div>
+          <div class="project-desc">An interactive To-Do web app (add/remove/mark complete) built with HTML, CSS, and vanilla JavaScript to manage daily tasks.</div>
+          <div class="project-tech">
+            <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span>
+          </div>
+        </div>
+
+        <!-- Expense Tracker -->
+        <div class="card">
+          <div class="project-title">Expense Tracker</div>
+          <div class="project-desc">A responsive expense tracker that records spendings and shows a summary — created using HTML/CSS and JavaScript to practice DOM and storage.</div>
+          <div class="project-tech">
+            <span class="chip">JavaScript</span><span class="chip">LocalStorage</span><span class="chip">HTML/CSS</span>
+          </div>
+        </div>
+
+        <!-- Number Guessing Game -->
+        <div class="card">
+          <div class="project-title">Number Guessing Game</div>
+          <div class="project-desc">A console (and optionally web) number-guessing game built with Python where the user guesses a random number and receives feedback.</div>
+          <div class="project-tech">
+            <span class="chip">Python</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION & CERTIFICATIONS -->
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title fade-in">Education & Certifications</h2>
+      <p class="section-sub fade-in">Academic background and professional learning</p>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:18px;">
+        <div class="card fade-in">
+          <h3 style="margin-bottom:12px;">Education</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <strong>B.Tech — Computer Science & Engineering</strong>
+                <div style="color:#6b7280; margin-top:6px;">Aditya Engineering College, Surampalem — 2023 to Present</div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <strong>Intermediate — MPC</strong>
+                <div style="color:#6b7280; margin-top:6px;">Pragathi Junior College — 2021 to 2023</div>
+                <div style="margin-top:8px; font-weight:700; color:#111827;">Percentage: 94.5%</div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-content">
+                <strong>SSC</strong>
+                <div style="color:#6b7280; margin-top:6px;">Z. P. High School, Lingamparthi — 2020 to 2021</div>
+                <div style="margin-top:8px; font-weight:700; color:#111827;">Percentage: 93.1%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card fade-in">
+          <h3 style="margin-bottom:12px;">Certifications</h3>
+          <div class="cert-grid">
+            <div style="background:white; padding:12px; border-radius:10px; box-shadow:0 10px 30px rgba(20,30,60,0.04);">
+              <strong>Fundamentals of C</strong>
+              <div style="color:#6b7280; margin-top:6px;">Infosys Springboard</div>
+            </div>
+
+            <div style="background:white; padding:12px; border-radius:10px; box-shadow:0 10px 30px rgba(20,30,60,0.04);">
+              <strong>Getting Started with Java</strong>
+              <div style="color:#6b7280; margin-top:6px;">Infosys Springboard</div>
+            </div>
+
+            <div style="background:white; padding:12px; border-radius:10px; box-shadow:0 10px 30px rgba(20,30,60,0.04);">
+              <strong>Basics of Python</strong>
+              <div style="color:#6b7280; margin-top:6px;">Infosys Springboard</div>
+            </div>
+
+            <div style="background:white; padding:12px; border-radius:10px; box-shadow:0 10px 30px rgba(20,30,60,0.04);">
+              <strong>Python Essentials</strong>
+              <div style="color:#6b7280; margin-top:6px;">Cisco</div>
+            </div>
+
+            <div style="background:white; padding:12px; border-radius:10px; box-shadow:0 10px 30px rgba(20,30,60,0.04);">
+              <strong>AWS Cloud Foundations</strong>
+              <div style="color:#6b7280; margin-top:6px;">Amazon Web Services</div>
+            </div>
+
+            <div style="background:white; padding:12px; border-radius:10px; box-shadow:0 10px 30px rgba(20,30,60,0.04);">
+              <strong>AI Foundation / AI & Deep Learning</strong>
+              <div style="color:#6b7280; margin-top:6px;">Infosys / Networking Academy / Udemy</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements" style="background:#f7f9fc;">
+    <div class="container">
+      <h2 class="section-title fade-in">Achievements</h2>
+      <p class="section-sub fade-in">Recognition & milestones</p>
+
+      <div class="ach-grid fade-in" style="margin-top:18px;">
+        <div class="ach-card">
+          <div style="font-size:1.6rem; margin-bottom:8px;">🏆</div>
+          <div style="font-weight:800; font-size:1.05rem;">Academic Excellence</div>
+          <div style="margin-top:8px; color:rgba(255,255,255,0.9);">High percentage scores in Intermediate and SSC (94.5% & 93.1%).</div>
+        </div>
+
+        <div class="ach-card">
+          <div style="font-size:1.6rem; margin-bottom:8px;">💻</div>
+          <div style="font-weight:800; font-size:1.05rem;">Practical Projects</div>
+          <div style="margin-top:8px; color:rgba(255,255,255,0.9);">Built small but useful apps for practice: To-Do, Expense Tracker, Number Game and Portfolio site.</div>
+        </div>
+
+        <div class="ach-card">
+          <div style="font-size:1.6rem; margin-bottom:8px;">📜</div>
+          <div style="font-weight:800; font-size:1.05rem;">Certifications</div>
+          <div style="margin-top:8px; color:rgba(255,255,255,0.9);">Completed multiple online courses from Infosys, Cisco, AWS, and more.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title fade-in">Let's Connect</h2>
+      <p class="section-sub fade-in">Open to internships, collaborations, and learning opportunities.</p>
+
+      <div class="contact-grid fade-in" style="margin-top:18px;">
+        <a href="mailto:nookathatiblessy@gmail.com" class="card" style="text-decoration:none; color:inherit;">
+          <h4 style="margin-bottom:8px;">Email</h4>
+          <div style="color:#6b7280;">nookathatiblessy@gmail.com</div>
+        </a>
+
+        <a href="tel:+918500649864" class="card" style="text-decoration:none; color:inherit;">
+          <h4 style="margin-bottom:8px;">Phone</h4>
+          <div style="color:#6b7280;">+91 85006 49864</div>
+        </a>
+
+        <div class="card">
+          <h4 style="margin-bottom:8px;">Location</h4>
+          <div style="color:#6b7280;">Bhadravaram / Jagapathinagaram, India</div>
+        </div>
+
+        <a href="https://linkedin.com/in/your-linkedin" target="_blank" class="card" style="text-decoration:none; color:inherit;">
+          <h4 style="margin-bottom:8px;">LinkedIn</h4>
+          <div style="color:#6b7280;">/in/blessy-nookathati (replace with your profile)</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="margin-bottom:8px;">Made with ♥ by Blessy Nookathati</div>
+      <div>© <span id="year"></span> Blessy Nookathati — All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- === Scripts: smooth scroll, fade-in, active nav, parallax === -->
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scrolling for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        const target = document.querySelector(this.getAttribute('href'));
+        if (!target) return;
+        e.preventDefault();
+        const yOffset = -72; // header height
+        const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      });
+    });
+
+    // Intersection Observer for fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // if you want single-time reveal, unobserve after visible:
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach((el, i) => {
+      // optional stagger using data-delay
+      observer.observe(el);
+    });
+
+    // Active nav highlighting on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    function onScroll() {
+      const scrollPos = window.scrollY + 90; // offset
+      let currentId = '';
+      sections.forEach(s => {
+        if (s.offsetTop <= scrollPos && (s.offsetTop + s.offsetHeight) > scrollPos) {
+          currentId = s.id;
+        }
+      });
+      navLinks.forEach(l => {
+        l.classList.remove('active');
+        if (l.getAttribute('href') === '#' + currentId) {
+          l.classList.add('active');
+        }
+      });
+    }
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    // Simple parallax effect for hero
+    window.addEventListener('scroll', () => {
+      const hero = document.querySelector('.hero');
+      if (!hero) return;
+      const scrolled = window.pageYOffset;
+      hero.style.transform = 'translateY(' + (scrolled * 0.05) + 'px)';
+    });
+
+    // small accessibility keyboard focus style for nav
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') document.body.classList.add('show-focus');
+    });
+  </script>
+</body>
+</html>
